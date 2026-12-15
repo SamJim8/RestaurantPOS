@@ -1,64 +1,56 @@
-import { useState } from "react";
-import { TablesGrid } from "./features/tables/components/TablesGrid/TablesGrid";
+import { useEffect, useState } from "react";
+import type { Session } from "@supabase/supabase-js";
+import { AuthScreen } from "./features/auth/AuthScreen";
+import { RestaurantWorkspace } from "./features/restaurants/RestaurantWorkspace";
+import { isSupabaseConfigured, supabase } from "./shared/lib/supabase";
 import "./styles/App.css";
+import "./styles/access.css";
 
-function App() {
-  const [isNavOpen, setIsNavOpen] = useState(false);
-
+const ServiceUnavailable = () => {
   return (
-    <div className="app">
-      <button
-        className="nav-toggle"
-        type="button"
-        onClick={() => setIsNavOpen((prev) => !prev)}
-        aria-expanded={isNavOpen}
-        aria-controls="main-navigation"
-        aria-label={isNavOpen ? "Cerrar navegación" : "Abrir navegación"}
-      >
-        <span className="nav-toggle__line" />
-        <span className="nav-toggle__line" />
-        <span className="nav-toggle__line" />
-      </button>
-
-      {isNavOpen ? (
-        <button
-          className="nav-backdrop"
-          type="button"
-          aria-label="Cerrar navegación"
-          onClick={() => setIsNavOpen(false)}
-        />
-      ) : null}
-
-      <div className="app__layout">
-        <nav
-          id="main-navigation"
-          className={`app__nav ${isNavOpen ? "app__nav--open" : ""}`}
-          aria-label="Navegación principal"
-        >
-          <button className="nav-link nav-link--active" type="button">
-            Mesas
-          </button>
-          <button className="nav-link" type="button" disabled>
-            Historial de Pedidos (Próximamente)
-          </button>
-          <button className="nav-link" type="button" disabled>
-            Estadisticas (Próximamente)
-          </button>
-          <button className="nav-link" type="button" disabled>
-            Configuraciones (Próximamente)
-          </button>
-        </nav>
-
-        <main className="app__main">
-          <header className="app__header">
-            <h1>Restaurant POS</h1>
-            <p>Gestión de restaurante</p>
-          </header>
-          <TablesGrid />
-        </main>
-      </div>
-    </div>
+    <main className="access-page">
+      <section className="access-card" aria-labelledby="config-title">
+        <div className="access-card__brand">Restaurant POS</div>
+        <p className="access-card__eyebrow">Restaurant POS</p>
+        <h1 id="config-title">Acceso no disponible</h1>
+        <p className="access-card__description">Estamos preparando el acceso al sistema. Inténtalo de nuevo más tarde.</p>
+      </section>
+    </main>
   );
-}
+};
+
+const App = () => {
+  const [session, setSession] = useState<Session | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+
+  useEffect(() => {
+    if (!supabase) {
+      setAuthLoading(false);
+      return;
+    }
+
+    let active = true;
+    void supabase.auth.getSession().then(({ data, error }) => {
+      if (!active) return;
+      setSession(data.session);
+      setAuthLoading(false);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession);
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  if (!isSupabaseConfigured) return <ServiceUnavailable />;
+  if (authLoading) return <main className="access-page"><p className="loading-label">Cargando sesión…</p></main>;
+  if (!session) return <AuthScreen />;
+  return <RestaurantWorkspace session={session} />;
+};
 
 export default App;
+ 

@@ -12,7 +12,7 @@ type AddProductsViewProps = {
   onUpdateNotes: (productId: string, notes: string) => void;
 };
 
-export function AddProductsView({
+export const AddProductsView = ({
   selectedCategory,
   items,
   onCategoryChange,
@@ -20,7 +20,7 @@ export function AddProductsView({
   onChangeQty,
   onRemoveItem,
   onUpdateNotes
-}: AddProductsViewProps) {
+}: AddProductsViewProps) => {
   return (
     <div className="add-products-grid">
       <aside className="col">
@@ -89,4 +89,4 @@ export function AddProductsView({
       </section>
     </div>
   );
-}
+};

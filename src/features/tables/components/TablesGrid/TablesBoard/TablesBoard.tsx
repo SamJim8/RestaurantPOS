@@ -7,7 +7,7 @@ type TablesBoardProps = {
   onTableClick: (tableId: string) => void;
 };
 
-export function TablesBoard({ tables, onTableClick }: TablesBoardProps) {
+export const TablesBoard = ({ tables, onTableClick }: TablesBoardProps) => {
   return (
     <div className="tables-grid">
       {tables.map((table) => (
@@ -15,4 +15,4 @@ export function TablesBoard({ tables, onTableClick }: TablesBoardProps) {
       ))}
     </div>
   );
-}
+};

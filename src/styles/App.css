@@ -96,6 +96,100 @@ body {
   color: var(--muted);
 }
 
+.app__eyebrow {
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.loading-label {
+  color: var(--muted);
+}
+
+.app__nav .nav-brand {
+  margin: 0 0 18px 6px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.nav-brand span {
+  color: var(--primary);
+}
+
+.nav-section-label {
+  margin: 20px 6px 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav-account {
+  display: grid;
+  gap: 5px;
+  margin-top: auto;
+  padding: 14px 8px 4px;
+  border-top: 1px solid var(--border);
+}
+
+.nav-account__restaurant {
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.nav-account__email {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.nav-signout {
+  justify-self: start;
+  margin-top: 4px;
+  padding-left: 0;
+  border: 0;
+  color: var(--primary-strong);
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demo-reset {
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  background: #fff7ed;
+  font-size: 0.86rem;
+}
+
+.demo-tools--compact .demo-reset {
+  width: 100%;
+  min-height: 34px;
+  margin-top: 7px;
+  padding: 5px 8px;
+}
+
+.demo-tools__error {
+  display: block;
+  margin-top: 5px;
+  color: #991b1b;
+  font-size: 0.8rem;
+}
+
+.app__header h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  letter-spacing: -0.01em;
+}
+
+.app__header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
 .nav-toggle,
 .nav-backdrop {
   display: none;

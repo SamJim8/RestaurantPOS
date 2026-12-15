@@ -14,7 +14,7 @@ type AddProductsFooterProps = {
   onPayOrder: () => void;
 };
 
-export function AddProductsFooter({
+export const AddProductsFooter = ({
   total,
   hasItems,
   tableNumber,
@@ -23,7 +23,7 @@ export function AddProductsFooter({
   items,
   onCancelOrderDraft,
   onPayOrder
-}: AddProductsFooterProps) {
+}: AddProductsFooterProps) => {
   const [isBillingModalOpen, setIsBillingModalOpen] = useState(false);
 
   return (
@@ -54,4 +54,4 @@ export function AddProductsFooter({
       />
     </>
   );
-}
+};

@@ -10,13 +10,13 @@ type ActiveOrderViewProps = {
   onMarkAsFree: () => void;
 };
 
-export function ActiveOrderView({
+export const ActiveOrderView = ({
   selectedTable,
   activeOrder,
   activeOrderTotal,
   onMarkAsDispatched,
   onMarkAsFree
-}: ActiveOrderViewProps) {
+}: ActiveOrderViewProps) => {
   return (
     <div className="active-order">
       <p>
@@ -65,4 +65,4 @@ export function ActiveOrderView({
       </div>
     </div>
   );
-}
+};
