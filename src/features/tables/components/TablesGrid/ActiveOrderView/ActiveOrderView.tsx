@@ -2,39 +2,31 @@ import type { Order } from "../../../types/order.types";
 import type { RestaurantTable } from "../../../types/table.types";
 import "./active-order-view.css";
 
-type ActiveOrderViewProps = {
-  selectedTable: RestaurantTable;
-  activeOrder: Order;
-  activeOrderTotal: number;
-  onMarkAsDispatched: () => void;
-  onMarkAsFree: () => void;
-};
+interface ActiveOrderViewProps {
+  table: RestaurantTable;
+  order: {
+    details: Order;
+    total: number;
+  };
+  actions: {
+    isSaving: boolean;
+    error: string;
+    onMarkAsDispatched: () => void;
+    onMarkAsFree: () => void;
+  };
+}
 
-export const ActiveOrderView = ({
-  selectedTable,
-  activeOrder,
-  activeOrderTotal,
-  onMarkAsDispatched,
-  onMarkAsFree
-}: ActiveOrderViewProps) => {
+export const ActiveOrderView = ({ table, order, actions }: ActiveOrderViewProps) => {
   return (
     <div className="active-order">
-      <p>
-        <strong>Mesa:</strong> {selectedTable.number}
-      </p>
-      <p>
-        <strong>Fecha:</strong> {new Date(activeOrder.createdAt).toLocaleString()}
-      </p>
-      <p>
-        <strong>Personas:</strong> {activeOrder.peopleCount}
-      </p>
+      <p><strong>Mesa:</strong> {table.number}</p>
+      <p><strong>Fecha:</strong> {new Date(order.details.createdAt).toLocaleString()}</p>
+      <p><strong>Personas:</strong> {order.details.peopleCount}</p>
 
       <div className="active-order-list">
-        {activeOrder.items.map((item) => (
+        {order.details.items.map((item) => (
           <div key={item.productId} className="active-order-item">
-            <p>
-              <strong>{item.name}</strong>
-            </p>
+            <p><strong>{item.name}</strong></p>
             <p>Cantidad: {item.quantity}</p>
             <p>Precio unitario: ${item.unitPrice.toFixed(2)}</p>
             <p>Subtotal: ${(item.unitPrice * item.quantity).toFixed(2)}</p>
@@ -44,25 +36,20 @@ export const ActiveOrderView = ({
       </div>
 
       <div className="active-order-footer">
-        <strong>Total: ${activeOrderTotal.toFixed(2)}</strong>
-        {selectedTable.status === "IN_PREPARATION" ? (
-          <button
-            type="button"
-            className="active-order-action active-order-action--dispatch"
-            onClick={onMarkAsDispatched}
-          >
-            Marcar como Despachado
+        <strong>Total: ${order.total.toFixed(2)}</strong>
+        {order.details.status === "IN_PREPARATION" ? (
+          <button type="button" className="active-order-action active-order-action--dispatch"
+            disabled={actions.isSaving} onClick={actions.onMarkAsDispatched}>
+            {actions.isSaving ? "Guardando…" : "Marcar como despachado"}
           </button>
         ) : (
-          <button
-            type="button"
-            className="active-order-action active-order-action--free"
-            onClick={onMarkAsFree}
-          >
-            Marcar como Libre
+          <button type="button" className="active-order-action active-order-action--free"
+            disabled={actions.isSaving} onClick={actions.onMarkAsFree}>
+            {actions.isSaving ? "Guardando…" : "Cerrar pedido y liberar mesa"}
           </button>
         )}
       </div>
+      {actions.error && <p className="active-order-error" role="alert">{actions.error}</p>}
     </div>
   );
 };

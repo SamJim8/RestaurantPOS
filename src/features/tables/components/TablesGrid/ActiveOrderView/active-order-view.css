@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  color: #111827;
+  color: var(--text);
 }
 
 .active-order p {
@@ -11,9 +11,9 @@
 
 .active-order > p {
   padding: 10px 12px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
 }
 
 .active-order-list {
@@ -26,20 +26,20 @@
 }
 
 .active-order-item {
-  border: 1px solid #dfe5ec;
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 11px 12px;
-  background: #ffffff;
+  background: var(--surface);
   display: flex;
   flex-direction: column;
   gap: 5px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  box-shadow: var(--shadow-sm);
   transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 
 .active-order-item:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+  border-color: #c7c2b4;
+  box-shadow: var(--shadow-md);
   transform: translateY(-1px);
 }
 
@@ -48,13 +48,13 @@
 .active-order-item p:nth-child(4),
 .active-order-item p:nth-child(5) {
   font-size: 0.9rem;
-  color: #4b5563;
+  color: var(--muted);
 }
 
 .active-order-footer {
   margin-top: 4px;
   padding: 10px 12px;
-  border: 1px solid #d8e1e8;
+  border: 1px solid var(--border);
   border-radius: 14px;
   display: flex;
   align-items: center;
@@ -62,16 +62,16 @@
   gap: 12px;
   position: sticky;
   bottom: 0;
-  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+  box-shadow: var(--shadow-md);
   z-index: 2;
 }
 
 .active-order-footer strong {
   font-size: 0.96rem;
-  color: #1e3a8a;
-  border: 1px solid #bfdbfe;
-  background: #eff6ff;
+  color: var(--primary-strong);
+  border: 1px solid #d7c89d;
+  background: #f3eddd;
   border-radius: 999px;
   padding: 7px 12px;
 }
@@ -137,4 +137,8 @@
   .active-order-footer strong {
     text-align: center;
   }
+}
+.active-order-error {
+  margin: 12px 0 0;
+  color: var(--danger);
 }

@@ -7,10 +7,12 @@ import type { Restaurant } from "./restaurant.types";
 type RestaurantSetupProps = {
   user: User;
   onCreated: (restaurant: Restaurant) => void;
+  onDemoRestored: () => void;
 };
 
-export const RestaurantSetup = ({ user, onCreated }: RestaurantSetupProps) => {
+export const RestaurantSetup = ({ user, onCreated, onDemoRestored }: RestaurantSetupProps) => {
   const [name, setName] = useState("");
+  const [tableCount, setTableCount] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -23,16 +25,24 @@ export const RestaurantSetup = ({ user, onCreated }: RestaurantSetupProps) => {
     setError("");
     setMessage("");
 
+    const count = Number(tableCount);
+    if (!Number.isInteger(count) || count < 1 || count > 100) {
+      setError("Elige entre 1 y 100 mesas.");
+      setLoading(false);
+      return;
+    }
+
     const { data, error: insertError } = await supabase
-      .from("restaurants")
-      .insert({ owner_id: user.id, name: name.trim() })
-      .select("id, owner_id, name, created_at")
+      .rpc("create_restaurant_with_tables", {
+        p_name: name.trim(),
+        p_table_count: count
+      })
       .single();
 
     if (insertError) {
       setError(insertError.code === "23505"
         ? "Esta cuenta ya tiene un restaurante. Cierra sesión y vuelve a entrar."
-        : insertError.message);
+        : "No se pudo crear el restaurante. Revisa la conexión e inténtalo de nuevo.");
     } else if (data) {
       onCreated(data as Restaurant);
     }
@@ -60,13 +70,26 @@ export const RestaurantSetup = ({ user, onCreated }: RestaurantSetupProps) => {
               placeholder="Ej. Restaurante Central"
             />
           </label>
+          <label>
+            Número inicial de mesas
+            <input
+              type="number"
+              min={1}
+              max={100}
+              step={1}
+              required
+              value={tableCount}
+              onChange={(event) => setTableCount(event.target.value)}
+              placeholder="Elige una cantidad (1–100)"
+            />
+          </label>
           {error && <p className="form-message form-message--error" role="alert">{error}</p>}
           {message && <p className="form-message form-message--success" role="status">{message}</p>}
-          <button className="access-submit" type="submit" disabled={loading || !name.trim()}>
+          <button className="access-submit" type="submit" disabled={loading || !name.trim() || !tableCount}>
             {loading ? "Guardando…" : "Continuar"}
           </button>
         </form>
-        <DemoResetButton onRestored={() => setMessage("Demo restaurada. Registra nuevamente el restaurante de ejemplo.")} />
+        <DemoResetButton onRestored={onDemoRestored} />
       </section>
     </main>
   );

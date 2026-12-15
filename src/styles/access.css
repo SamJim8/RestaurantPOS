@@ -12,7 +12,7 @@
   place-items: center;
   padding: 24px;
   background:
-    radial-gradient(circle at 15% 10%, rgba(15, 118, 110, 0.11), transparent 30%),
+    radial-gradient(circle at 15% 10%, rgba(57, 74, 61, 0.11), transparent 30%),
     var(--bg);
 }
 
@@ -73,7 +73,7 @@
 }
 
 .access-form input:focus {
-  outline: 2px solid rgba(15, 118, 110, 0.25);
+  outline: 2px solid rgba(57, 74, 61, 0.25);
   border-color: var(--primary);
 }
 
@@ -373,6 +373,103 @@
 .access-card--auth .access-submit:hover:not(:disabled) {
   border-color: #29382e;
   background: #29382e;
+}
+
+.demo-access {
+  display: grid;
+  gap: 13px;
+  margin-top: 24px;
+  padding: 17px;
+  border: 1px solid #d8d1bd;
+  background: rgba(244, 241, 232, 0.8);
+}
+
+.demo-access__copy > * {
+  margin: 0;
+}
+
+.demo-access__eyebrow {
+  margin-bottom: 5px !important;
+  color: #68745c;
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.demo-access__copy h3 {
+  color: #27352d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.demo-access__copy > p:last-child {
+  margin-top: 5px;
+  color: #77776d;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.demo-access__credentials {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.demo-access__credentials > div {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.79rem;
+}
+
+.demo-access__credentials dt {
+  color: #77776d;
+}
+
+.demo-access__credentials dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #41483f;
+  font-weight: 650;
+}
+
+.demo-access__credentials code {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.demo-access__button {
+  min-height: 43px;
+  border: 1px solid #394a3d;
+  border-radius: 3px;
+  color: #fbf8ef;
+  background: #394a3d;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.demo-access__button:hover:not(:disabled) {
+  border-color: #29382e;
+  background: #29382e;
+}
+
+.access-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 17px 0 -16px;
+  color: #8b897f;
+  font-size: 0.74rem;
+}
+
+.access-divider::before,
+.access-divider::after {
+  height: 1px;
+  flex: 1;
+  background: #e2ddd0;
+  content: "";
 }
 
 .access-card--auth .access-switch {

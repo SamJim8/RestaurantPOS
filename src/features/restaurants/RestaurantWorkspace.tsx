@@ -5,6 +5,9 @@ import { DemoResetButton } from "../../shared/components/DemoResetButton";
 import { supabase } from "../../shared/lib/supabase";
 import { RestaurantSetup } from "./RestaurantSetup";
 import type { Restaurant } from "./restaurant.types";
+import { MenuManagement } from "../menu/MenuManagement";
+import { loadMenu } from "../menu/menu.data";
+import type { MenuCategory, MenuProduct } from "../menu/menu.types";
 
 type RestaurantWorkspaceProps = {
   session: Session;
@@ -16,13 +19,16 @@ export const RestaurantWorkspace = ({ session }: RestaurantWorkspaceProps) => {
   const [error, setError] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
   const [isNavOpen, setIsNavOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<"tables" | "menu">("tables");
+  const [menuRefreshKey, setMenuRefreshKey] = useState(0);
+  const [categories, setCategories] = useState<MenuCategory[]>([]);
+  const [products, setProducts] = useState<MenuProduct[]>([]);
+  const [menuError, setMenuError] = useState("");
 
   useEffect(() => {
     if (!supabase) return;
 
     let active = true;
-    setLoading(true);
-    setError("");
 
     void supabase
       .from("restaurants")
@@ -32,6 +38,7 @@ export const RestaurantWorkspace = ({ session }: RestaurantWorkspaceProps) => {
       .then(({ data, error: queryError }) => {
         if (!active) return;
         if (queryError) setError("No se pudo cargar el restaurante. Revisa la conexión e inténtalo otra vez.");
+        else setError("");
         setRestaurant(data as Restaurant | null);
         setLoading(false);
       });
@@ -40,6 +47,26 @@ export const RestaurantWorkspace = ({ session }: RestaurantWorkspaceProps) => {
       active = false;
     };
   }, [session.user.id, refreshKey]);
+
+  useEffect(() => {
+    if (!restaurant) return;
+    let active = true;
+    void loadMenu(restaurant.id).then((menu) => {
+      if (!active) return;
+      setCategories(menu.categories);
+      setProducts(menu.products);
+      setMenuError("");
+    }).catch(() => {
+      if (active) setMenuError("No se pudo cargar el menú. Verifica que la migración de la Fase 3 esté aplicada.");
+    });
+    return () => { active = false; };
+  }, [restaurant, menuRefreshKey]);
+
+  const restoreDemo = () => {
+    setLoading(true);
+    setRestaurant(null);
+    setRefreshKey((value) => value + 1);
+  };
 
   if (loading) return <main className="access-page"><p className="loading-label">Cargando restaurante…</p></main>;
 
@@ -50,7 +77,7 @@ export const RestaurantWorkspace = ({ session }: RestaurantWorkspaceProps) => {
           <p className="access-card__eyebrow">Conexión</p>
           <h1>No pudimos cargar tu restaurante</h1>
           <p className="access-card__description" role="alert">{error}</p>
-          <button className="access-submit" type="button" onClick={() => setRefreshKey((value) => value + 1)}>
+          <button className="access-submit" type="button" onClick={() => { setLoading(true); setRefreshKey((value) => value + 1); }}>
             Reintentar
           </button>
           <button className="nav-signout" type="button" onClick={() => void supabase?.auth.signOut()}>
@@ -61,12 +88,15 @@ export const RestaurantWorkspace = ({ session }: RestaurantWorkspaceProps) => {
     );
   }
 
-  if (!restaurant) return <RestaurantSetup user={session.user} onCreated={setRestaurant} />;
-
-  const restoreDemo = () => {
-    setRestaurant(null);
-    setRefreshKey((value) => value + 1);
-  };
+  if (!restaurant) {
+    return (
+      <RestaurantSetup
+        user={session.user}
+        onCreated={setRestaurant}
+        onDemoRestored={restoreDemo}
+      />
+    );
+  }
 
   return (
     <div className="app">
@@ -94,11 +124,13 @@ export const RestaurantWorkspace = ({ session }: RestaurantWorkspaceProps) => {
           aria-label="Navegación principal"
         >
           <div className="nav-brand">Restaurant <span>POS</span></div>
-          <button className="nav-link nav-link--active" type="button">Mesas</button>
+          <button className={`nav-link ${activeSection === "tables" ? "nav-link--active" : ""}`} type="button" onClick={() => { setActiveSection("tables"); setIsNavOpen(false); }}>Mesas</button>
+          <button className={`nav-link ${activeSection === "menu" ? "nav-link--active" : ""}`} type="button" onClick={() => { setActiveSection("menu"); setIsNavOpen(false); }}>Configuración del menú</button>
           <p className="nav-section-label">Próximamente</p>
           <button className="nav-link" type="button" disabled>Historial de pedidos</button>
-          <button className="nav-link" type="button" disabled>Resumen de ventas</button>
-          <button className="nav-link" type="button" disabled>Configuración del menú</button>
+          <button className="nav-link" type="button" disabled>Resumen y estadísticas de ventas</button>
+          <button className="nav-link" type="button" disabled>Varias sedes</button>
+          <button className="nav-link" type="button" disabled>Facturación electrónica del SRI</button>
           <div className="nav-account">
             <span className="nav-account__restaurant">{restaurant.name}</span>
             <span className="nav-account__email">{session.user.email}</span>
@@ -112,12 +144,15 @@ export const RestaurantWorkspace = ({ session }: RestaurantWorkspaceProps) => {
         <main className="app__main">
           <header className="app__header">
             <div>
-              <p className="app__eyebrow">Panel del restaurante</p>
+              <p className="app__eyebrow">{activeSection === "tables" ? "Panel del restaurante" : "Configuración"}</p>
               <h1>{restaurant.name}</h1>
-              <p>Gestiona las mesas y pedidos de tu restaurante.</p>
+              <p>{activeSection === "tables" ? "Gestiona las mesas y pedidos de tu restaurante." : "Administra las categorías y productos del restaurante."}</p>
             </div>
           </header>
-          <TablesGrid />
+          {activeSection === "tables" ? <>
+            {menuError && <p className="table-feedback table-feedback--error" role="alert">{menuError}</p>}
+            <TablesGrid restaurantId={restaurant.id} categories={categories} products={products} />
+          </> : <MenuManagement restaurantId={restaurant.id} onMenuChanged={() => setMenuRefreshKey((key) => key + 1)} />}
         </main>
       </div>
     </div>

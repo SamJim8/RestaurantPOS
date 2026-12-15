@@ -1,96 +1,57 @@
-# Restaurant POS (Frontend)
+# Restaurant POS
 
-MVP de gestión de mesas para restaurante, desarrollado con **React + Vite + TypeScript**.
-El foco está en un flujo claro de operación en salón: tomar pedido, procesarlo y liberar mesa.
+POS web para administrar las mesas, el menú y los pedidos de un restaurante. Construido con React, TypeScript, Vite y Supabase.
 
-## Objetivo
-Implementar una base funcional y mantenible para la sección **Mesas**, usando:
-- estado local
-- datos estáticos
-- arquitectura por funcionalidad
+## Funcionalidades
 
-## Stack
-- React
-- Vite
-- TypeScript
-- CSS plano (sin Tailwind)
-- jsPDF (generación de PDF descargable)
+- Registro e inicio de sesión para propietarios; cada cuenta administra un restaurante.
+- Creación y administración de mesas.
+- Gestión de categorías y productos, incluidos precios y disponibilidad.
+- Pedidos persistentes con estados de preparación, despacho y cierre.
+- Comprobante de pedido descargable en PDF.
+- Acceso de demostración desde el login y restauración de datos de prueba.
 
-## Funcionalidades implementadas
+## Requisitos
 
-### Mesas
-- Vista en cuadrícula responsive
-- Estados visuales:
-  - `FREE`
-  - `IN_PREPARATION`
-  - `DISPATCHED`
+- Node.js 22 o superior y npm.
+- Un proyecto de Supabase.
 
-### Flujo de pedido
-1. Click en mesa `FREE` -> modal **Tomar Pedido**
-2. Ingreso de número de personas
-3. Paso a modal/vista de **Agregar Productos**
-4. Selección por categorías (Bebidas, Desayunos, Asados, Mariscos, Criollo)
-5. Resumen con:
-   - cantidad (+/-)
-   - eliminar ítem
-   - nota opcional
-   - subtotal por ítem
-   - total general
-6. **Pagar** abre modal de facturación:
-   - **Consumidor final**: plantilla base + descarga de PDF
-   - **Factura**: solicita nombres, correo, cédula y sector, y descarga de PDF
-7. Confirmación de pago -> mesa cambia a `IN_PREPARATION`
+## Configuración
 
-### Pedido activo
-- Click en mesa no libre abre detalle de pedido activo
-- Acciones por estado:
-  - `IN_PREPARATION` -> **Marcar como Despachado**
-  - `DISPATCHED` -> **Marcar como Libre**
-- Al marcar como libre:
-  - se limpia el pedido activo
-  - se reinicia referencia de la mesa
+1. Crea un proyecto de Supabase.
+2. Si usarás la cuenta demo, crea `demo@pos.com` en Supabase Auth antes de ejecutar la migración `2026_005`.
+3. En el SQL Editor de Supabase, ejecuta las migraciones de `supabase/migrations/` en orden numérico, desde `2026_001` hasta `2026_005`. La última registra la cuenta demo y carga los datos iniciales si todavía no tiene un restaurante; no crea usuarios ni contraseñas.
+4. Copia `.env.example` a `.env.local` y completa los valores:
 
-### Facturación y documento
-- Flujo encapsulado en `BillingDocumentModal`
-- Validación básica para factura (incluye formato de correo)
-- Descarga automática del comprobante PDF antes de cerrar el pago
+   ```env
+   VITE_SUPABASE_URL=https://<project-ref>.supabase.co
+   VITE_SUPABASE_PUBLISHABLE_KEY=<publishable-key>
+   ```
 
-## Navegación
-- `Mesas` (implementado)
-- `Historial de Pedidos` (placeholder visual, sin implementación)
+Usa solo la clave publicable de Supabase en el frontend. Nunca incluyas una clave `service_role` en variables `VITE_` ni en el repositorio. Las políticas RLS protegen los datos por propietario.
 
-## Estructura del proyecto
-```text
-src/
-  App.tsx
-  main.tsx
+## Desarrollo
 
-  features/
-    tables/
-      components/
-      data/
-      types/
-
-  shared/
-    components/Modal/
-    types/
-
-  styles/
-```
-
-## Scripts
 ```bash
-npm run dev      # desarrollo
-npm run build    # build de producción
-```
-
-## Ejecución local
-```bash
-npm install
+npm ci
 npm run dev
 ```
 
-## Decisiones técnicas
-- Arquitectura por feature para escalar por dominio
-- `shared/` para componentes y tipos reutilizables
-- Modal reutilizable para mantener consistencia de UI
+Verificaciones disponibles:
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+`npm run preview` sirve localmente el build generado por `npm run build`.
+
+## Despliegue
+
+GitHub Actions publica en GitHub Pages al actualizar la rama `main` o al iniciar manualmente el workflow. Configura estos secrets en el repositorio:
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_PUBLISHABLE_KEY`
+
+La ruta base está configurada como `/RestaurantPOS/` en `vite.config.ts`. Actualízala si el repositorio usa otro nombre.

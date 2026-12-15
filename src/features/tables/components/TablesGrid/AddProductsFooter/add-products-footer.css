@@ -7,10 +7,10 @@
   position: sticky;
   bottom: 0;
   z-index: 2;
-  border: 1px solid #d8e1e8;
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+  box-shadow: var(--shadow-md);
   padding: 10px 12px;
 }
 
@@ -23,9 +23,9 @@
 .add-products-footer strong {
   padding: 7px 12px;
   border-radius: 999px;
-  border: 1px solid #bfdbfe;
-  background: #eff6ff;
-  color: #1e3a8a;
+  border: 1px solid #d7c89d;
+  background: #f3eddd;
+  color: var(--primary-strong);
   font-size: 0.94rem;
 }
 

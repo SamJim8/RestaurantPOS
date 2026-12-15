@@ -5,10 +5,10 @@
 }
 
 .take-order__header-card {
-  border: 1px solid #d7e3e1;
+  border: 1px solid #d8d4c8;
   border-radius: 12px;
   padding: 12px;
-  background: linear-gradient(145deg, #f8fffd 0%, #eef9f6 100%);
+  background: linear-gradient(145deg, #faf8f1 0%, #f2efe5 100%);
 }
 
 .take-order__eyebrow {
@@ -17,7 +17,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #0f766e;
+  color: var(--primary);
 }
 
 .take-order__table-title {
@@ -28,14 +28,14 @@
 
 .take-order__date {
   margin: 0;
-  color: #4b5563;
+  color: var(--muted);
   font-size: 0.86rem;
 }
 
 .take-order__section {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: #ffffff;
+  background: var(--surface);
   padding: 12px;
 }
 
@@ -44,7 +44,7 @@
   margin-bottom: 10px;
   font-size: 0.86rem;
   font-weight: 700;
-  color: #374151;
+  color: var(--text);
 }
 
 .take-order__counter {
@@ -58,18 +58,18 @@
   height: 42px;
   padding: 0;
   border-radius: 10px;
-  border: 1px solid #d1d5db;
-  background: #f8fafc;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1;
-  color: #0f172a;
+  color: var(--text);
   transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
 }
 
 .take-order__counter button:hover {
-  background: #eef2f7;
-  border-color: #bfc9d6;
+  background: #eae6db;
+  border-color: #c7c2b4;
 }
 
 .take-order__counter button:active {
@@ -83,36 +83,36 @@
   font-size: 1.08rem;
   font-weight: 700;
   padding: 10px 8px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border);
   border-radius: 10px;
-  color: #0f172a;
-  background: #ffffff;
+  color: var(--text);
+  background: var(--surface);
 }
 
 .order-summary {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 12px;
-  background: #fbfcfe;
+  background: var(--surface-soft);
 }
 
 .order-summary__title {
   margin: 0 0 4px;
   font-size: 0.9rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--text);
 }
 
 .order-summary__detail {
   margin: 0;
-  color: #4b5563;
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
 .take-order__cta {
   width: 100%;
-  border: 1px solid #0f766e;
-  background: #0f766e;
+  border: 1px solid var(--primary);
+  background: var(--primary);
   color: #ffffff;
   border-radius: 12px;
   padding: 11px 14px;
@@ -120,8 +120,8 @@
 }
 
 .take-order__cta:hover {
-  background: #0d6861;
-  border-color: #0d6861;
+  background: var(--primary-strong);
+  border-color: var(--primary-strong);
   filter: none;
 }
 

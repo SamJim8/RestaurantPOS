@@ -1,0 +1,138 @@
+.menu-management {
+    display: grid;
+    gap: 18px;
+}
+
+.menu-management__heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-management__heading h2 {
+    margin: 0;
+}
+
+.menu-management__heading p:last-child {
+    margin: 5px 0 0;
+    color: var(--muted);
+}
+
+.menu-management__columns {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.8fr) minmax(360px, 1.2fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.menu-panel {
+    display: grid;
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.menu-panel h3 {
+    margin: 0;
+}
+
+.menu-form {
+    display: grid;
+    gap: 7px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.menu-form label {
+    font-weight: 650;
+}
+
+.menu-form>div,
+.menu-product-fields,
+.menu-form__actions {
+    display: flex;
+    gap: 8px;
+}
+
+.menu-form input,
+.menu-form select,
+.menu-list-row input {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+}
+
+.menu-product-fields>* {
+    flex: 1;
+}
+
+.menu-form__actions button:first-child {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.menu-list-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu-list-row input {
+    flex: 1;
+}
+
+.menu-list-row--product {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.menu-list-row--product>div {
+    display: grid;
+    flex: 1;
+    gap: 3px;
+}
+
+.menu-list-row--product span {
+    color: var(--muted);
+    font-size: .88rem;
+}
+
+.menu-list-row--inactive {
+    opacity: .68;
+}
+
+.menu-empty,
+.menu-feedback {
+    margin: 0;
+    color: var(--muted);
+}
+
+.menu-feedback--error {
+    color: var(--danger);
+}
+
+@media (max-width: 850px) {
+    .menu-management__columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .menu-list-row--product {
+        align-items: stretch;
+        flex-wrap: wrap;
+    }
+
+    .menu-list-row--product>div {
+        flex-basis: 100%;
+    }
+}
