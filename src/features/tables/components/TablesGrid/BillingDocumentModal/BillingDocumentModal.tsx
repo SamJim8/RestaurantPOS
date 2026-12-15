@@ -39,7 +39,7 @@ function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-export function BillingDocumentModal(props: BillingDocumentModalProps) {
+export const BillingDocumentModal = (props: BillingDocumentModalProps) => {
   const {
     isOpen,
     tableNumber,
@@ -295,4 +295,4 @@ export function BillingDocumentModal(props: BillingDocumentModalProps) {
       </div>
     </Modal>
   );
-}
+};

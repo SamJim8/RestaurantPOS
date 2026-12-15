@@ -12,7 +12,7 @@ import { ActiveOrderView } from "./ActiveOrderView/ActiveOrderView";
 
 type ModalView = "TAKE_ORDER" | "ADD_PRODUCTS" | "ACTIVE_ORDER";
 
-export function TablesGrid() {
+export const TablesGrid = () => {
   const [selectedTableId, setSelectedTableId] = useState<string | null>(null);
   const [peopleCount, setPeopleCount] = useState<number>(1);
   const [tables, setTables] = useState(initialTables);
@@ -248,4 +248,4 @@ export function TablesGrid() {
       </Modal>
     </section>
   );
-}
+};

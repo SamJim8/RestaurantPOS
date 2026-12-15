@@ -8,7 +8,7 @@ interface ModalProps {
     children: ReactNode;
 }
 
-export function Modal(props: ModalProps) {
+export const Modal = (props: ModalProps) => {
     const { isOpen, title, onClose, children } = props;
     if (!isOpen) return null;
 
@@ -32,4 +32,4 @@ export function Modal(props: ModalProps) {
             </div>
         </div>
     );
-}
+};

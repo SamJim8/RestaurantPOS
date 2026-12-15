@@ -9,14 +9,14 @@ type TakeOrderViewProps = {
   onGoToAddProducts: () => void;
 };
 
-export function TakeOrderView({
+export const TakeOrderView = ({
   tableNumber,
   draftCreatedAt,
   peopleCount,
   itemsCount,
   onPeopleCountChange,
   onGoToAddProducts
-}: TakeOrderViewProps) {
+}: TakeOrderViewProps) => {
   const dateLabel = draftCreatedAt
     ? new Date(draftCreatedAt).toLocaleString()
     : "-";
@@ -72,4 +72,4 @@ export function TakeOrderView({
       </button>
     </div>
   );
-}
+};

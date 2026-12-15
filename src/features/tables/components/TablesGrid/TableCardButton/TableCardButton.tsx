@@ -12,7 +12,7 @@ type TableCardButtonProps = {
   onClick: (tableId: string) => void;
 };
 
-export function TableCardButton({ table, onClick }: TableCardButtonProps) {
+export const TableCardButton = ({ table, onClick }: TableCardButtonProps) => {
   return (
     <button
       type="button"
@@ -28,4 +28,4 @@ export function TableCardButton({ table, onClick }: TableCardButtonProps) {
       </span>
     </button>
   );
-}
+};
