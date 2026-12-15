@@ -50,7 +50,10 @@ export const AuthScreen = () => {
     try {
       const { data, error: signUpError } = await supabase.auth.signUp({
         email: email.trim(),
-        password
+        password,
+        options: {
+          emailRedirectTo: new URL(import.meta.env.BASE_URL, window.location.origin).toString()
+        }
       });
       if (signUpError) throw signUpError;
 
