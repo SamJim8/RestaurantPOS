@@ -12,7 +12,7 @@ type TableManagementProps = {
 
 export const TableManagement = ({ restaurantId, tables, onTablesLoaded }: TableManagementProps) => {
   const currentTables = useRef(tables);
-  currentTables.current = tables;
+  useEffect(() => { currentTables.current = tables; }, [tables]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -23,7 +23,6 @@ export const TableManagement = ({ restaurantId, tables, onTablesLoaded }: TableM
 
   const loadTables = useCallback(async () => {
     if (!supabase) return;
-    setLoading(true);
     const { data, error: queryError } = await supabase.from("restaurant_tables")
       .select("id, table_number, is_active").eq("restaurant_id", restaurantId).order("table_number");
     if (queryError) {
@@ -39,7 +38,7 @@ export const TableManagement = ({ restaurantId, tables, onTablesLoaded }: TableM
     setLoading(false);
   }, [restaurantId, onTablesLoaded]);
 
-  useEffect(() => { void loadTables(); }, [loadTables]);
+  useEffect(() => { void Promise.resolve().then(loadTables); }, [loadTables]);
 
   const createInitial = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

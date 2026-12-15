@@ -21,11 +21,10 @@ const ServiceUnavailable = () => {
 
 const App = () => {
   const [session, setSession] = useState<Session | null>(null);
-  const [authLoading, setAuthLoading] = useState(true);
+  const [authLoading, setAuthLoading] = useState(() => supabase !== null);
 
   useEffect(() => {
     if (!supabase) {
-      setAuthLoading(false);
       return;
     }
 

@@ -1,51 +1,64 @@
-import { products, productCategories } from "../../../data/products.data";
-import type { OrderItem, ProductCategory } from "../../../types/order.types";
+import type { MenuCategory, MenuProduct } from "../../../../menu/menu.types";
+import type { OrderItem } from "../../../types/order.types";
 import "./add-products-view.css";
 
-type AddProductsViewProps = {
-  selectedCategory: ProductCategory;
+interface AddProductsCatalog {
+  categories: MenuCategory[];
+  products: MenuProduct[];
+  selectedCategory: string;
+}
+
+interface AddProductsOrder {
   items: OrderItem[];
-  onCategoryChange: (category: ProductCategory) => void;
+}
+
+interface AddProductsActions {
+  onCategoryChange: (categoryId: string) => void;
   onAddProduct: (productId: string) => void;
   onChangeQty: (productId: string, delta: number) => void;
   onRemoveItem: (productId: string) => void;
   onUpdateNotes: (productId: string, notes: string) => void;
-};
+}
+
+interface AddProductsViewProps {
+  catalog: AddProductsCatalog;
+  order: AddProductsOrder;
+  actions: AddProductsActions;
+}
 
 export const AddProductsView = ({
-  selectedCategory,
-  items,
-  onCategoryChange,
-  onAddProduct,
-  onChangeQty,
-  onRemoveItem,
-  onUpdateNotes
+  catalog: { categories, products, selectedCategory },
+  order: { items },
+  actions: { onCategoryChange, onAddProduct, onChangeQty, onRemoveItem, onUpdateNotes }
 }: AddProductsViewProps) => {
+  const availableProducts = products.filter(
+    (product) => product.category_id === selectedCategory && product.is_available
+  );
+
   return (
     <div className="add-products-grid">
       <aside className="col">
         <h4>Categorías</h4>
-        {productCategories.map((cat) => (
+        {categories.map((cat) => (
           <button
-            key={cat}
+            key={cat.id}
             type="button"
-            className={cat === selectedCategory ? "is-active" : ""}
-            onClick={() => onCategoryChange(cat)}
+            className={cat.id === selectedCategory ? "is-active" : ""}
+            onClick={() => onCategoryChange(cat.id)}
           >
-            {cat}
+            {cat.name}
           </button>
         ))}
       </aside>
 
       <section className="col">
         <h4>Productos</h4>
-        {products
-          .filter((p) => p.category === selectedCategory)
-          .map((p) => (
-            <button key={p.id} type="button" onClick={() => onAddProduct(p.id)}>
-              {p.name} - ${p.price.toFixed(2)}
-            </button>
-          ))}
+        {availableProducts.map((product) => (
+          <button key={product.id} type="button" onClick={() => onAddProduct(product.id)}>
+            {product.name} - ${product.price.toFixed(2)}
+          </button>
+        ))}
+        {availableProducts.length === 0 && <p>No hay productos disponibles en esta categoría.</p>}
       </section>
 
       <section className="col">

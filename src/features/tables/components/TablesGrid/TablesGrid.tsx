@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { Modal } from "../../../../shared/components/Modal/Modal";
-import { products } from "../../data/products.data";
-import type { OrderItem, ProductCategory } from "../../types/order.types";
+import type { OrderItem } from "../../types/order.types";
 import type { Order } from "../../types/order.types";
+import type { MenuCategory, MenuProduct } from "../../../menu/menu.types";
 import { TablesBoard } from "./TablesBoard/TablesBoard";
 import { TakeOrderView } from "./TakeOrderView/TakeOrderView";
 import { AddProductsView } from "./AddProductsView/AddProductsView";
@@ -13,7 +13,13 @@ import type { RestaurantTable } from "../../types/table.types";
 
 type ModalView = "TAKE_ORDER" | "ADD_PRODUCTS" | "ACTIVE_ORDER";
 
-export const TablesGrid = ({ restaurantId }: { restaurantId: string }) => {
+type TablesGridProps = {
+  restaurantId: string;
+  categories: MenuCategory[];
+  products: MenuProduct[];
+};
+
+export const TablesGrid = ({ restaurantId, categories, products }: TablesGridProps) => {
   const [selectedTableId, setSelectedTableId] = useState<string | null>(null);
   const [peopleCount, setPeopleCount] = useState<number>(1);
   const [tables, setTables] = useState<RestaurantTable[]>([]);
@@ -32,7 +38,7 @@ export const TablesGrid = ({ restaurantId }: { restaurantId: string }) => {
   const isModalOpen = Boolean(selectedTableId);
 
   const [modalView, setModalView] = useState<ModalView>("TAKE_ORDER");
-  const [selectedCategory, setSelectedCategory] = useState<ProductCategory>("Bebidas");
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [items, setItems] = useState<OrderItem[]>([]);
 
   const handleTableClick = (tableId: string) => {
@@ -49,7 +55,7 @@ export const TablesGrid = ({ restaurantId }: { restaurantId: string }) => {
   };
 
   const addProduct = (productId: string) => {
-    const product = products.find((p) => p.id === productId);
+    const product = products.find((item) => item.id === productId && item.is_available);
     if (!product) return;
 
     setItems((prev) => {
@@ -104,7 +110,7 @@ export const TablesGrid = ({ restaurantId }: { restaurantId: string }) => {
     setSelectedTableId(tableId);
     setPeopleCount(1);
     setItems([]);
-    setSelectedCategory("Bebidas");
+    setSelectedCategory(categories[0]?.id ?? "");
     setModalView("TAKE_ORDER");
     setDraftCreatedAt(new Date().toISOString());
   };
@@ -213,13 +219,15 @@ export const TablesGrid = ({ restaurantId }: { restaurantId: string }) => {
 
         {modalView === "ADD_PRODUCTS" && (
           <AddProductsView
-            selectedCategory={selectedCategory}
-            items={items}
-            onCategoryChange={setSelectedCategory}
-            onAddProduct={addProduct}
-            onChangeQty={changeQty}
-            onRemoveItem={removeItem}
-            onUpdateNotes={updateNotes}
+            catalog={{ categories, products, selectedCategory }}
+            order={{ items }}
+            actions={{
+              onCategoryChange: setSelectedCategory,
+              onAddProduct: addProduct,
+              onChangeQty: changeQty,
+              onRemoveItem: removeItem,
+              onUpdateNotes: updateNotes
+            }}
           />
         )}
 
