@@ -30,7 +30,7 @@ const App = () => {
     }
 
     let active = true;
-    void supabase.auth.getSession().then(({ data, error }) => {
+    void supabase.auth.getSession().then(({ data }) => {
       if (!active) return;
       setSession(data.session);
       setAuthLoading(false);
