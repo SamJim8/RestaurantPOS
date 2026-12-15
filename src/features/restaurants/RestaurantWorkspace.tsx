@@ -62,6 +62,12 @@ export const RestaurantWorkspace = ({ session }: RestaurantWorkspaceProps) => {
     return () => { active = false; };
   }, [restaurant, menuRefreshKey]);
 
+  const restoreDemo = () => {
+    setLoading(true);
+    setRestaurant(null);
+    setRefreshKey((value) => value + 1);
+  };
+
   if (loading) return <main className="access-page"><p className="loading-label">Cargando restaurante…</p></main>;
 
   if (error && !restaurant) {
@@ -82,12 +88,15 @@ export const RestaurantWorkspace = ({ session }: RestaurantWorkspaceProps) => {
     );
   }
 
-  if (!restaurant) return <RestaurantSetup user={session.user} onCreated={setRestaurant} />;
-
-  const restoreDemo = () => {
-    setRestaurant(null);
-    setRefreshKey((value) => value + 1);
-  };
+  if (!restaurant) {
+    return (
+      <RestaurantSetup
+        user={session.user}
+        onCreated={setRestaurant}
+        onDemoRestored={restoreDemo}
+      />
+    );
+  }
 
   return (
     <div className="app">
@@ -119,7 +128,9 @@ export const RestaurantWorkspace = ({ session }: RestaurantWorkspaceProps) => {
           <button className={`nav-link ${activeSection === "menu" ? "nav-link--active" : ""}`} type="button" onClick={() => { setActiveSection("menu"); setIsNavOpen(false); }}>Configuración del menú</button>
           <p className="nav-section-label">Próximamente</p>
           <button className="nav-link" type="button" disabled>Historial de pedidos</button>
-          <button className="nav-link" type="button" disabled>Resumen de ventas</button>
+          <button className="nav-link" type="button" disabled>Resumen y estadísticas de ventas</button>
+          <button className="nav-link" type="button" disabled>Varias sedes</button>
+          <button className="nav-link" type="button" disabled>Facturación electrónica del SRI</button>
           <div className="nav-account">
             <span className="nav-account__restaurant">{restaurant.name}</span>
             <span className="nav-account__email">{session.user.email}</span>

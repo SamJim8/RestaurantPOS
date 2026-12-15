@@ -27,18 +27,20 @@ export const DemoResetButton = ({ onRestored, compact = false }: DemoResetButton
   }, []);
 
   const restore = async () => {
-    if (!supabase || !window.confirm("¿Restaurar la cuenta demo? Se eliminarán sus datos de ejemplo y podrás configurarla nuevamente.")) {
+    if (!supabase || !window.confirm("¿Restaurar la cuenta demo? Se reemplazarán sus cambios por un restaurante de ejemplo con 6 mesas, categorías y productos.")) {
       return;
     }
     setWorking(true);
     setError("");
-    const { error: restoreError } = await supabase.rpc("restore_demo_account");
-    if (restoreError) {
-      setError("No se pudo restaurar la demo. Intenta de nuevo más tarde.");
-    } else {
+    try {
+      const { error: restoreError } = await supabase.rpc("restore_demo_account");
+      if (restoreError) throw restoreError;
       onRestored();
+    } catch {
+      setError("No se pudo restaurar la demo. Intenta de nuevo más tarde.");
+    } finally {
+      setWorking(false);
     }
-    setWorking(false);
   };
 
   if (checking || !isDemo) return null;

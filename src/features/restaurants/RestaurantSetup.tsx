@@ -7,9 +7,10 @@ import type { Restaurant } from "./restaurant.types";
 type RestaurantSetupProps = {
   user: User;
   onCreated: (restaurant: Restaurant) => void;
+  onDemoRestored: () => void;
 };
 
-export const RestaurantSetup = ({ user, onCreated }: RestaurantSetupProps) => {
+export const RestaurantSetup = ({ user, onCreated, onDemoRestored }: RestaurantSetupProps) => {
   const [name, setName] = useState("");
   const [tableCount, setTableCount] = useState("");
   const [loading, setLoading] = useState(false);
@@ -88,7 +89,7 @@ export const RestaurantSetup = ({ user, onCreated }: RestaurantSetupProps) => {
             {loading ? "Guardando…" : "Continuar"}
           </button>
         </form>
-        <DemoResetButton onRestored={() => setMessage("Demo restaurada. Registra nuevamente el restaurante de ejemplo.")} />
+        <DemoResetButton onRestored={onDemoRestored} />
       </section>
     </main>
   );

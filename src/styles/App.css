@@ -1,17 +1,17 @@
 :root {
-  --bg: #f4f6fb;
-  --surface: #ffffff;
-  --surface-soft: #f8fafc;
-  --text: #1f2937;
-  --muted: #6b7280;
-  --primary: #0f766e;
-  --primary-strong: #0b5f59;
+  --bg: #efede4;
+  --surface: #faf8f1;
+  --surface-soft: #f4f1e8;
+  --text: #27352d;
+  --muted: #77776d;
+  --primary: #394a3d;
+  --primary-strong: #29382e;
   --danger: #b91c1c;
-  --border: #e5e7eb;
+  --border: #ded9ca;
   --radius: 10px;
   --radius-lg: 14px;
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.1);
+  --shadow-sm: 0 2px 8px rgba(48, 46, 36, 0.06);
+  --shadow-md: 0 10px 24px rgba(48, 46, 36, 0.1);
 }
 
 * {
@@ -61,8 +61,8 @@ body {
 }
 
 .nav-link:hover:not(:disabled) {
-  border-color: #cfd8e3;
-  background: #f8fbff;
+  border-color: #c7c2b4;
+  background: #f4f1e8;
 }
 
 .nav-link--active {
@@ -159,9 +159,9 @@ body {
 }
 
 .demo-reset {
-  border: 1px solid #fed7aa;
-  color: #9a3412;
-  background: #fff7ed;
+  border: 1px solid #d7c89d;
+  color: var(--primary-strong);
+  background: #f3eddd;
   font-size: 0.86rem;
 }
 
@@ -210,7 +210,7 @@ button {
 
 button:hover {
   background: var(--surface-soft);
-  border-color: #d5d9df;
+  border-color: #c7c2b4;
   transform: translateY(-1px);
 }
 
@@ -272,7 +272,7 @@ select {
     border: 0;
     border-radius: 0;
     padding: 0;
-    background: rgba(15, 23, 42, 0.4);
+    background: rgba(39, 53, 45, 0.4);
   }
 
   .app__nav {

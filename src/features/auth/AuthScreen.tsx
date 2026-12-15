@@ -3,6 +3,11 @@ import { supabase } from "../../shared/lib/supabase";
 
 type AuthMode = "SIGN_IN" | "SIGN_UP";
 
+const DEMO_CREDENTIALS = {
+  email: "demo@pos.com",
+  password: "RestaurantPOS2026"
+};
+
 export const AuthScreen = () => {
   const [mode, setMode] = useState<AuthMode>("SIGN_IN");
   const [email, setEmail] = useState("");
@@ -11,33 +16,48 @@ export const AuthScreen = () => {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
+  const signIn = async (loginEmail: string, loginPassword: string) => {
+    if (!supabase) return;
+    setSubmitting(true);
+    setError("");
+    setMessage("");
+    try {
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: loginEmail.trim(),
+        password: loginPassword
+      });
+      if (signInError) throw signInError;
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "No se pudo iniciar sesión.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!supabase) return;
+
+    if (mode === "SIGN_IN") {
+      await signIn(email, password);
+      return;
+    }
 
     setSubmitting(true);
     setError("");
     setMessage("");
 
     try {
-      if (mode === "SIGN_UP") {
-        const { data, error: signUpError } = await supabase.auth.signUp({
-          email: email.trim(),
-          password
-        });
-        if (signUpError) throw signUpError;
+      const { data, error: signUpError } = await supabase.auth.signUp({
+        email: email.trim(),
+        password
+      });
+      if (signUpError) throw signUpError;
 
-        if (!data.session) {
-          setMessage("Revisa tu correo para confirmar la cuenta y luego inicia sesión.");
-        } else {
-          setMessage("Cuenta creada. Ahora registra los datos de tu restaurante.");
-        }
+      if (!data.session) {
+        setMessage("Revisa tu correo para confirmar la cuenta y luego inicia sesión.");
       } else {
-        const { error: signInError } = await supabase.auth.signInWithPassword({
-          email: email.trim(),
-          password
-        });
-        if (signInError) throw signInError;
+        setMessage("Cuenta creada. Ahora registra los datos de tu restaurante.");
       }
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "No se pudo completar la operación.");
@@ -50,6 +70,12 @@ export const AuthScreen = () => {
     setMode(nextMode);
     setError("");
     setMessage("");
+  };
+
+  const signInToDemo = () => {
+    setEmail(DEMO_CREDENTIALS.email);
+    setPassword(DEMO_CREDENTIALS.password);
+    void signIn(DEMO_CREDENTIALS.email, DEMO_CREDENTIALS.password);
   };
 
   return (
@@ -83,6 +109,25 @@ export const AuthScreen = () => {
               ? "Ingresa a tu cuenta para administrar tu restaurante."
               : "Registra tu cuenta para comenzar."}
           </p>
+
+          {mode === "SIGN_IN" && (
+            <aside className="demo-access" aria-label="Acceso a la cuenta de demostración">
+              <div className="demo-access__copy">
+                <p className="demo-access__eyebrow">PRUEBA EL POS</p>
+                <h3>Cuenta de demostración</h3>
+                <p>Entra y explora el sistema. Los datos se pueden restaurar desde el menú.</p>
+              </div>
+              <dl className="demo-access__credentials">
+                <div><dt>Correo</dt><dd><code>{DEMO_CREDENTIALS.email}</code></dd></div>
+                <div><dt>Contraseña</dt><dd><code>{DEMO_CREDENTIALS.password}</code></dd></div>
+              </dl>
+              <button className="demo-access__button" type="button" onClick={signInToDemo} disabled={submitting}>
+                {submitting ? "Ingresando…" : "Entrar con la cuenta demo"}
+              </button>
+            </aside>
+          )}
+
+          {mode === "SIGN_IN" && <p className="access-divider">O usa tu propia cuenta</p>}
 
           <form className="access-form" onSubmit={handleSubmit}>
             <label>
