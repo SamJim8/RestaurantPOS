@@ -94,6 +94,7 @@ export const AddProductsView = ({
             <input
               type="text"
               placeholder="Nota opcional"
+              maxLength={500}
               value={item.notes ?? ""}
               onChange={(e) => onUpdateNotes(item.productId, e.target.value)}
             />

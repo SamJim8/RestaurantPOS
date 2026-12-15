@@ -1,56 +1,50 @@
 import { useState } from "react";
 import type { OrderItem } from "../../../types/order.types";
-import { BillingDocumentModal } from "../BillingDocumentModal/BillingDocumentModal";
+import { OrderReceiptModal } from "../OrderReceiptModal/OrderReceiptModal";
 import "./add-products-footer.css";
 
-type AddProductsFooterProps = {
-  total: number;
-  hasItems: boolean;
-  tableNumber: number;
-  createdAt: string;
-  peopleCount: number;
-  items: OrderItem[];
-  onCancelOrderDraft: () => void;
-  onPayOrder: () => void;
-};
+interface AddProductsFooterProps {
+  order: {
+    total: number;
+    tableNumber: number;
+    createdAt: string;
+    peopleCount: number;
+    items: OrderItem[];
+  };
+  actions: {
+    onCancelOrderDraft: () => void;
+    onConfirmOrder: () => Promise<string | null>;
+    onOrderComplete: () => void;
+  };
+}
 
-export const AddProductsFooter = ({
-  total,
-  hasItems,
-  tableNumber,
-  createdAt,
-  peopleCount,
-  items,
-  onCancelOrderDraft,
-  onPayOrder
-}: AddProductsFooterProps) => {
-  const [isBillingModalOpen, setIsBillingModalOpen] = useState(false);
+export const AddProductsFooter = ({ order, actions }: AddProductsFooterProps) => {
+  const [isReceiptOpen, setIsReceiptOpen] = useState(false);
 
   return (
     <>
       <div className="add-products-footer">
-        <button type="button" onClick={onCancelOrderDraft}>
-          Cancelar Pedido
+        <button type="button" onClick={actions.onCancelOrderDraft}>
+          Cancelar pedido
         </button>
-        <strong>Total: ${total.toFixed(2)}</strong>
-        <button
-          type="button"
-          onClick={() => setIsBillingModalOpen(true)}
-          disabled={!hasItems}
-        >
-          Pagar
+        <strong>Total: ${order.total.toFixed(2)}</strong>
+        <button type="button" onClick={() => setIsReceiptOpen(true)} disabled={order.items.length === 0}>
+          Confirmar pedido
         </button>
       </div>
 
-      <BillingDocumentModal
-        isOpen={isBillingModalOpen}
-        tableNumber={tableNumber}
-        createdAt={createdAt}
-        peopleCount={peopleCount}
-        items={items}
-        total={total}
-        onClose={() => setIsBillingModalOpen(false)}
-        onConfirmPayment={onPayOrder}
+      <OrderReceiptModal
+        isOpen={isReceiptOpen}
+        receipt={{
+          tableNumber: order.tableNumber,
+          createdAt: order.createdAt,
+          peopleCount: order.peopleCount,
+          items: order.items,
+          total: order.total
+        }}
+        onClose={() => setIsReceiptOpen(false)}
+        onConfirmOrder={actions.onConfirmOrder}
+        onOrderComplete={actions.onOrderComplete}
       />
     </>
   );

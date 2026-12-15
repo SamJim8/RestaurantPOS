@@ -138,3 +138,7 @@
     text-align: center;
   }
 }
+.active-order-error {
+  margin: 12px 0 0;
+  color: var(--danger);
+}

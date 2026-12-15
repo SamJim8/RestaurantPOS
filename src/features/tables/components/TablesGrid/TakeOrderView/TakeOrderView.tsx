@@ -49,6 +49,7 @@ export const TakeOrderView = ({
             id="peopleCount"
             type="number"
             min={1}
+            step={1}
             value={peopleCount}
             onChange={(e) => onPeopleCountChange(Number(e.target.value) || 1)}
           />
