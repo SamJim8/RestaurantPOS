@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { initialTables } from "../../data/tables.data";
 import { Modal } from "../../../../shared/components/Modal/Modal";
 import { products } from "../../data/products.data";
 import type { OrderItem, ProductCategory } from "../../types/order.types";
@@ -9,13 +8,15 @@ import { TakeOrderView } from "./TakeOrderView/TakeOrderView";
 import { AddProductsView } from "./AddProductsView/AddProductsView";
 import { AddProductsFooter } from "./AddProductsFooter/AddProductsFooter";
 import { ActiveOrderView } from "./ActiveOrderView/ActiveOrderView";
+import { TableManagement } from "./TableManagement";
+import type { RestaurantTable } from "../../types/table.types";
 
 type ModalView = "TAKE_ORDER" | "ADD_PRODUCTS" | "ACTIVE_ORDER";
 
-export const TablesGrid = () => {
+export const TablesGrid = ({ restaurantId }: { restaurantId: string }) => {
   const [selectedTableId, setSelectedTableId] = useState<string | null>(null);
   const [peopleCount, setPeopleCount] = useState<number>(1);
-  const [tables, setTables] = useState(initialTables);
+  const [tables, setTables] = useState<RestaurantTable[]>([]);
   const [ordersByTableId, setOrdersByTableId] = useState<Record<string, Order>>({});
   const [draftCreatedAt, setDraftCreatedAt] = useState<string>("");
 
@@ -187,9 +188,12 @@ export const TablesGrid = () => {
 
   return (
     <section>
-      <h2>Mesas</h2>
-
-      <TablesBoard tables={tables} onTableClick={handleTableClick} />
+      <div className="tables-heading"><h2>Mesas</h2>
+        <TableManagement restaurantId={restaurantId} tables={tables} onTablesLoaded={setTables} />
+      </div>
+      {tables.some((table) => table.isActive) && (
+        <TablesBoard tables={tables.filter((table) => table.isActive)} onTableClick={handleTableClick} />
+      )}
 
       <Modal
         isOpen={isModalOpen}

@@ -117,7 +117,7 @@ export const RestaurantWorkspace = ({ session }: RestaurantWorkspaceProps) => {
               <p>Gestiona las mesas y pedidos de tu restaurante.</p>
             </div>
           </header>
-          <TablesGrid />
+          <TablesGrid restaurantId={restaurant.id} />
         </main>
       </div>
     </div>
