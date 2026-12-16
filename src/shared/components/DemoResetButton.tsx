@@ -12,6 +12,7 @@ export const DemoResetButton = ({ onRestored, compact = false }: DemoResetButton
   const [working, setWorking] = useState(false);
   const [error, setError] = useState("");
 
+
   useEffect(() => {
     let active = true;
     const check = async () => {

@@ -8,6 +8,7 @@ POS web para administrar las mesas, el menú y los pedidos de un restaurante. Co
 - Creación y administración de mesas.
 - Gestión de categorías y productos, incluidos precios y disponibilidad.
 - Pedidos persistentes con estados de preparación, despacho y cierre.
+- Historial de pedidos cerrados con filtros por fecha y mesa y vista de detalle.
 - Comprobante de pedido descargable en PDF.
 - Acceso de demostración desde el login y restauración de datos de prueba.
 

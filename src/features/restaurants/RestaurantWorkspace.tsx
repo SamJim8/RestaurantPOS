@@ -8,6 +8,7 @@ import type { Restaurant } from "./restaurant.types";
 import { MenuManagement } from "../menu/MenuManagement";
 import { loadMenu } from "../menu/menu.data";
 import type { MenuCategory, MenuProduct } from "../menu/menu.types";
+import { OrderHistory } from "../orders/history/OrderHistory";
 
 type RestaurantWorkspaceProps = {
   session: Session;
@@ -19,7 +20,7 @@ export const RestaurantWorkspace = ({ session }: RestaurantWorkspaceProps) => {
   const [error, setError] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
   const [isNavOpen, setIsNavOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<"tables" | "menu">("tables");
+  const [activeSection, setActiveSection] = useState<"tables" | "menu" | "history">("tables");
   const [menuRefreshKey, setMenuRefreshKey] = useState(0);
   const [categories, setCategories] = useState<MenuCategory[]>([]);
   const [products, setProducts] = useState<MenuProduct[]>([]);
@@ -98,6 +99,24 @@ export const RestaurantWorkspace = ({ session }: RestaurantWorkspaceProps) => {
     );
   }
 
+  const sectionHeading = {
+    tables: {
+      eyebrow: "Panel del restaurante",
+      title: restaurant.name,
+      description: "Gestiona las mesas y pedidos de tu restaurante."
+    },
+    menu: {
+      eyebrow: "Configuración",
+      title: restaurant.name,
+      description: "Administra las categorías y productos del restaurante."
+    },
+    history: {
+      eyebrow: "Pedidos cerrados",
+      title: "Historial de pedidos",
+      description: "Consulta los pedidos anteriores de tu restaurante."
+    }
+  }[activeSection];
+
   return (
     <div className="app">
       <button
@@ -126,8 +145,8 @@ export const RestaurantWorkspace = ({ session }: RestaurantWorkspaceProps) => {
           <div className="nav-brand">Restaurant <span>POS</span></div>
           <button className={`nav-link ${activeSection === "tables" ? "nav-link--active" : ""}`} type="button" onClick={() => { setActiveSection("tables"); setIsNavOpen(false); }}>Mesas</button>
           <button className={`nav-link ${activeSection === "menu" ? "nav-link--active" : ""}`} type="button" onClick={() => { setActiveSection("menu"); setIsNavOpen(false); }}>Configuración del menú</button>
+          <button className={`nav-link ${activeSection === "history" ? "nav-link--active" : ""}`} type="button" onClick={() => { setActiveSection("history"); setIsNavOpen(false); }}>Historial de pedidos</button>
           <p className="nav-section-label">Próximamente</p>
-          <button className="nav-link" type="button" disabled>Historial de pedidos</button>
           <button className="nav-link" type="button" disabled>Resumen y estadísticas de ventas</button>
           <button className="nav-link" type="button" disabled>Varias sedes</button>
           <button className="nav-link" type="button" disabled>Facturación electrónica del SRI</button>
@@ -144,15 +163,17 @@ export const RestaurantWorkspace = ({ session }: RestaurantWorkspaceProps) => {
         <main className="app__main">
           <header className="app__header">
             <div>
-              <p className="app__eyebrow">{activeSection === "tables" ? "Panel del restaurante" : "Configuración"}</p>
-              <h1>{restaurant.name}</h1>
-              <p>{activeSection === "tables" ? "Gestiona las mesas y pedidos de tu restaurante." : "Administra las categorías y productos del restaurante."}</p>
+              <p className="app__eyebrow">{sectionHeading.eyebrow}</p>
+              <h1>{sectionHeading.title}</h1>
+              <p>{sectionHeading.description}</p>
             </div>
           </header>
-          {activeSection === "tables" ? <>
+          {activeSection === "tables" && <>
             {menuError && <p className="table-feedback table-feedback--error" role="alert">{menuError}</p>}
             <TablesGrid restaurantId={restaurant.id} categories={categories} products={products} />
-          </> : <MenuManagement restaurantId={restaurant.id} onMenuChanged={() => setMenuRefreshKey((key) => key + 1)} />}
+          </>}
+          {activeSection === "menu" && <MenuManagement restaurantId={restaurant.id} onMenuChanged={() => setMenuRefreshKey((key) => key + 1)} />}
+          {activeSection === "history" && <OrderHistory restaurantId={restaurant.id} />}
         </main>
       </div>
     </div>
